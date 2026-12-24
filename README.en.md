@@ -2,7 +2,7 @@
 
 # kbotop
 
-**KBO baseball in your terminal** — scores, text play-by-play, strike-zone pitch tracking.
+KBO baseball in your terminal, with scores, text play-by-play and strike-zone pitch tracking.
 
 [![crates.io](https://img.shields.io/crates/v/kbotop?style=flat-square)](https://crates.io/crates/kbotop)
 [![Release](https://img.shields.io/github/v/release/wantaekchoi/kbotop?style=flat-square)](https://github.com/wantaekchoi/kbotop/releases)
@@ -16,19 +16,19 @@
 
 </div>
 
-Leave it open and the score, count, and play-by-play keep themselves current. No API key, one binary.
+Leave it open and it keeps itself up to date. It's a single binary and doesn't need an API key.
 
 ## What you get
 
-**Game list** — each game's status and score, the starting matchup, the ballpark and broadcaster. Before first pitch, how many hours and minutes are left.
+The game list shows each game's status and score, the starting pitchers, the ballpark and the broadcaster. Before first pitch it shows how many hours and minutes are left.
 
-**Live** — score, inning, count, outs and runners, with the play-by-play underneath. Every pitch is plotted in the strike zone and in a side view with its location and speed, alongside the linescore and the current matchup (the batter's day, the pitcher's pitch count, their career head-to-head). `[` rewinds through past at-bats, and past an inning boundary it pulls in the inning before.
+Open a game and you get the score, inning, count, outs and runners, with the play-by-play underneath. Every pitch is plotted in the strike zone and in a side view with its location and speed. The linescore is on the same screen, and so is the current matchup: the batter's day so far, the pitcher's pitch count, and their career head-to-head. Press `[` to go back through earlier at-bats. If you go back past the start of an inning, it loads the one before.
 
-**Standings** — wins, losses, win rate and games behind, plus the last five games and the current streak. `Enter` opens that team's season batting and pitching lines.
+The standings have wins, losses, win rate and games behind, plus the last five games and the current streak. `Enter` opens a team's season batting and pitching stats.
 
-**On the side** — headlines from press RSS feeds (`n` for the list and an excerpt) and links to each club's official site and shop (`o`).
+There are also headlines from press RSS feeds (`n` for the list and an excerpt) and links to each club's official site and shop (`o`).
 
-Refresh intervals: 5 seconds for live (configurable), 60 for the game list, 90 for standings. A finished game has nothing left to change, so it is checked once every 5 minutes.
+Refresh intervals: 5 seconds for the live view (configurable), 60 for the game list, 90 for the standings. Finished games are checked once every 5 minutes.
 
 ## Install
 
@@ -44,7 +44,9 @@ brew install wantaekchoi/tap/kbotop
 curl --proto '=https' --tlsv1.2 -LsSf https://github.com/wantaekchoi/kbotop/releases/latest/download/kbotop-installer.sh | sh
 ```
 
-**Windows** — download `kbotop-x86_64-pc-windows-msvc.zip` from [Releases](https://github.com/wantaekchoi/kbotop/releases/latest), unzip it, and run `kbotop.exe`. (The script above also works from Git Bash or MSYS.)
+**Windows**
+
+Download `kbotop-x86_64-pc-windows-msvc.zip` from [Releases](https://github.com/wantaekchoi/kbotop/releases/latest), unzip it, and run `kbotop.exe`. (The script above also works from Git Bash or MSYS.)
 
 **cargo**
 
@@ -66,17 +68,17 @@ kbotop --license          # notices for the statically linked open source
 | Keys | |
 |---|---|
 | `j` `k` · `gg` `G` | move |
-| `Enter` | open — a game into the live view, a team into its season numbers |
+| `Enter` | open a game (live view) or a team (season stats) |
 | `Tab` | games ↔ standings |
 | `←` `→` | one pitch at a time (live view) |
-| `[` `]` | rewind at-bats; past an inning boundary it pulls in the inning before |
+| `[` `]` | step through past at-bats; going back past the start of an inning loads the one before |
 | `F2` `F9` | date · settings |
 | `o` `n` | team links · news |
 | `Esc` `q` | back · quit |
 
 Press `?` in the app for the full list.
 
-The mouse works too. Turn it on in `F9` and you can click to select, click again to open, and scroll with the wheel. It is off by default because while it is on your terminal loses drag-to-select (hold Shift while dragging to copy).
+You can also use the mouse if you turn it on in `F9`: click to select, click again to open, scroll with the wheel. It's off by default because your terminal loses drag-to-select while it's on (hold Shift while dragging to copy).
 
 ## Configuration
 
@@ -102,18 +104,18 @@ Missing keys fall back to their defaults, so a file written by an older version 
 
 ## Disclaimer
 
-A fan-made, unofficial tool. Data comes from Naver Sports' public (unofficial) endpoints, and the rights to it belong to the KBO and Naver. For personal, non-commercial use. I act on any rights-holder request promptly.
+This is an unofficial, fan-made tool. Data comes from Naver Sports' public (unofficial) endpoints, and the rights to it belong to the KBO and Naver. Please keep it to personal, non-commercial use. If a rights holder asks for something, I'll act on it promptly.
 
 News comes from each publisher's RSS feed: the headline and a short excerpt only. Follow the link for the full article.
 
-Running in Korean fetches a list of tip strings from this repository once at startup (they appear in the bottom ticker). If that fails, the built-in list is used. Other languages do not make the request.
+When running in Korean, kbotop fetches a list of tips for the bottom ticker from this repository once at startup. If that fails, it uses the built-in list. Other languages don't make the request.
 
 ## Versioning
 
-From 1.0 on, the CLI flags (`--team`, `--date`, `--lang`, `--tz`, `--license`) and the `config.toml` keys listed under Configuration are stable. Removing or renaming one waits for 2.0. The keys in the table above and in the in-app help (`?`) also keep doing what they do. New ones may be added, but the existing ones will not change meaning.
+From 1.0 on, the CLI flags (`--team`, `--date`, `--lang`, `--tz`, `--license`) and the `config.toml` keys listed under Configuration are stable: none will be removed or renamed before 2.0. The keys in the table above and in the in-app help (`?`) will keep doing what they do now, though new ones may be added.
 
-Screen layout, colors, wording, and the data source are outside this promise. Data comes from Naver Sports alone with no fallback, so if that path closes, nothing new arrives.
+That doesn't cover screen layout, colors, wording or the data source. Naver Sports is the only source and there is no fallback, so if it gets cut off, kbotop stops getting new data.
 
 ## License
 
-[The Unlicense](LICENSE) — public domain. Dependency license notices are in [THIRD-PARTY.md](THIRD-PARTY.md).
+[The Unlicense](LICENSE) (public domain). Dependency license notices are in [THIRD-PARTY.md](THIRD-PARTY.md).

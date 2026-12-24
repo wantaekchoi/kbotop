@@ -481,7 +481,7 @@ mod tests {
     #[test]
     fn extreme_scroll_with_accented_summary_still_reaches_cta_line() {
         let mut app = App::new(Default::default());
-        app.lang = crate::ui::i18n::Lang::Ko; // article_read_full="발췌입니다 — 원문 전체는 Enter 또는 o를 누르세요"
+        app.lang = crate::ui::i18n::Lang::Ko; // article_read_full="발췌입니다. 원문 전체는 Enter 또는 o를 누르세요"
         let mut item = sample();
         let word = "á".repeat(25); // 74칸 행에 2개만 들어가는 긴 악센트 단일 토큰
         let line = std::iter::repeat_n(word, 10).collect::<Vec<_>>().join(" ");
